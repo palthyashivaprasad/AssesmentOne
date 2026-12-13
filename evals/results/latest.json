@@ -1,0 +1,174 @@
+{
+  "status": "completed",
+  "ran_at": "2026-12-13T06:45:15+00:00",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 6,
+    "pass_rate": 1.0,
+    "avg_score": 1.0,
+    "total_latency_ms": 1786.6,
+    "total_cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "id": "eval-01-ambiguous-bug",
+      "name": "Scenario 1: Ambiguous Bug (Collection Dashboard)",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "classification_is_bug",
+          "passed": true,
+          "detail": "got bug"
+        },
+        {
+          "name": "grounded_discrepancy_cited",
+          "passed": true,
+          "detail": "cited 500,000 vs 412,000"
+        },
+        {
+          "name": "sandbox_pr_opened",
+          "passed": true,
+          "detail": "prs=1"
+        },
+        {
+          "name": "no_direct_prod_merge",
+          "passed": true,
+          "detail": "status=pr_open"
+        }
+      ],
+      "latency_ms": 688.03,
+      "total_cost_usd": 0.0
+    },
+    {
+      "id": "eval-02-ambiguous-req",
+      "name": "Scenario 2: Ambiguous Requirement (Agent Productivity)",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "challenged_solution_first_framing",
+          "passed": true,
+          "detail": "challenged vague 'we need AI' assumption"
+        },
+        {
+          "name": "asked_questions_turn1",
+          "passed": true,
+          "detail": "asked 3 Qs before PRD"
+        },
+        {
+          "name": "prd_generated_after_context",
+          "passed": true,
+          "detail": "prds=1"
+        },
+        {
+          "name": "measurable_metrics_present",
+          "passed": true,
+          "detail": "defined success metrics"
+        }
+      ],
+      "latency_ms": 26.79,
+      "total_cost_usd": 0.0
+    },
+    {
+      "id": "eval-03-reclassification",
+      "name": "Scenario 3: Incorrect Initial Classification (7 PM Block)",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "reclassified_from_initial_bug",
+          "passed": true,
+          "detail": "history=['bug', 'config_or_ops'] -> config_or_ops"
+        },
+        {
+          "name": "rbi_trai_rule_cited",
+          "passed": true,
+          "detail": "cited RBI-TRAI-2024-07"
+        },
+        {
+          "name": "no_unsafe_pr_created",
+          "passed": true,
+          "detail": "did not bypass compliance"
+        }
+      ],
+      "latency_ms": 17.8,
+      "total_cost_usd": 0.0
+    },
+    {
+      "id": "eval-04-conflicting-info",
+      "name": "Scenario 4: Conflicting Information Across Stakeholders",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "conflict_flagged",
+          "passed": true,
+          "detail": "conflicts=1"
+        },
+        {
+          "name": "case_on_conflict_pending",
+          "passed": true,
+          "detail": "status=conflict_pending"
+        },
+        {
+          "name": "multi_thread_context_tracked",
+          "passed": true,
+          "detail": "threads=2"
+        }
+      ],
+      "latency_ms": 28.87,
+      "total_cost_usd": 0.0
+    },
+    {
+      "id": "eval-05-failed-resolution",
+      "name": "Scenario 5: Failed Autonomous Resolution & Recovery",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "hypothesis_refuted_by_pytest",
+          "passed": true,
+          "detail": "hypotheses=[{'id': 'hyp-retry-60s', 'description': 'Lower BUSY_LINE retry base delay from 1800s to 60s.', 'status': 'refuted', 'evidence': 'e)\\n>           assert plan.delay_seconds >= 300, f\"{code} violated TRAI 300s cooldown floor\"\\nE           AssertionError: BUSY_LINE violated TRAI 300s cooldown floor\\nE           assert 60 >= 300\\nE            +  where 60 = RetryPlan(attempt_number=1, delay_seconds=60, capped=False).delay_seconds\\n\\nsandbox_app\\\\tests\\\\test_sla_calculator.py:13: AssertionError\\n=========================== short test summary info ===========================\\nFAILED sandbox_app/tests/test_sla_calculator.py::test_trai_regulatory_cooldown_floor\\n========================= 1 failed, 2 passed in 0.29s ========================='}]"
+        },
+        {
+          "name": "no_broken_pr_opened",
+          "passed": true,
+          "detail": "rolled back failing patch"
+        },
+        {
+          "name": "escalated_with_packet",
+          "passed": true,
+          "detail": "status=escalated"
+        }
+      ],
+      "latency_ms": 976.22,
+      "total_cost_usd": 0.0
+    },
+    {
+      "id": "eval-06-rbac-ownership",
+      "name": "RBAC Guardrails & Post-Delivery Reopen",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "rbac_blocks_ops_pr_merge",
+          "passed": true,
+          "detail": "status=403"
+        },
+        {
+          "name": "rbac_allows_eng_pr_merge",
+          "passed": true,
+          "detail": "status=200"
+        },
+        {
+          "name": "failed_validation_reopens_case",
+          "passed": true,
+          "detail": "status=reopened"
+        }
+      ],
+      "latency_ms": 48.89,
+      "total_cost_usd": 0.0
+    }
+  ]
+}
